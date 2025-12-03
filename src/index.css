@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-black text-white font-mono;
+  overflow-x: hidden;
+}
+
+/* Animación de caída infinita */
+@keyframes matrix-fall {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 1000px; }
+}
+
+.matrix-background {
+  background-image: url('./assets/matrix-bg.png'); /* Tu imagen */
+  background-repeat: repeat;
+  opacity: 0.15; /* Transparencia para no molestar */
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: -1;
+  animation: matrix-fall 20s linear infinite;
+}
+
+/* Scrollbar personalizada verde */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+::-webkit-scrollbar-thumb {
+  background: #00ff41;
+  border-radius: 4px;
+}
